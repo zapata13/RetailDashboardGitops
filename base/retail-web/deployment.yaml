@@ -20,7 +20,7 @@ spec:
     spec:
       containers:
         - name: retail-web
-          image: quay.io/devnations-ceaca/retail-web:latest
+          image: quay.io/devnations-ceaca/retail-web:104
           ports:
             - containerPort: 8080
               protocol: TCP
