@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: retail-web-config
+  labels:
+    app: retail-web
+    app.kubernetes.io/name: retail-web
+    app.kubernetes.io/component: web
+data:
+  ASPNETCORE_ENVIRONMENT: "Production"
+  ASPNETCORE_URLS: "http://+:8080"
+  ApiUrl: "http://retail-api.net-demo.svc.cluster.local:8080"

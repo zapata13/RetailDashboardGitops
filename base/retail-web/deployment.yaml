@@ -1,0 +1,48 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: retail-web
+  labels:
+    app: retail-web
+    app.kubernetes.io/name: retail-web
+    app.kubernetes.io/component: web
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: retail-web
+  template:
+    metadata:
+      labels:
+        app: retail-web
+        app.kubernetes.io/name: retail-web
+        app.kubernetes.io/component: web
+    spec:
+      containers:
+        - name: retail-web
+          image: quay.io/devnations-ceaca/retail-web:latest
+          ports:
+            - containerPort: 8080
+              protocol: TCP
+          envFrom:
+            - configMapRef:
+                name: retail-web-config
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 8080
+            initialDelaySeconds: 15
+            periodSeconds: 20
