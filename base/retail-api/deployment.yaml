@@ -20,7 +20,7 @@ spec:
     spec:
       containers:
         - name: retail-api
-          image: quay.io/devnations-ceaca/retail-api:107
+          image: quay.io/devnations-ceaca/retail-api:108
           ports:
             - containerPort: 8080
               protocol: TCP
